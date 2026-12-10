@@ -24,6 +24,30 @@
           "value": "这是 Hanna 条目 A391810 中前五条单项评注 (C.1)–(C.5)。\n\n将因子和公式特化到 $k=0,\\dots,4$,此时只出现满足 $h\\le n$ 的 $k$ 的因子 $h$,化简所得二项式和即可。"
         }
       },
+      "review": {
+        "boundary_cases": "Lower endpoints of the ranges included.",
+        "correspondence": {
+          "conclusion": "$T(n,0)=-1$, $T(n,1)=1$, $T(n,2)=-(n-2)$, $T(n,3)=n(n-3)/2+2$, $T(n,4)=-(n-3)(n^2-3n+8)/6$.",
+          "correspondence": "The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+          "definitions": "$T(n,k)$ as in c1.",
+          "hypotheses": "$n\\ge1$, $n\\ge1$, $n\\ge2$, $n\\ge3$, $n\\ge4$ respectively.",
+          "reviewer": "site-review-UKQ-86ZgWOOTkWRXGZatdq-vhbJ8dRI-V6SRyR1qSJo",
+          "scope": "Original curated target direct-3fac0a4717e91cbe079ef560 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "With $T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}$ in $\\mathbb Q((x))$: $T(n,0)=-1$ ($n\\geq1$); $T(n,1)=1$ ($n\\geq1$); $T(n,2)=-(n-2)$ ($n\\geq2$); $T(n,3)=\\frac{n(n-3)}2+2$ ($n\\geq3$); $T(n,4)=-\\frac{(n-3)(n^2-3n+8)}6$ ($n\\geq4$)."
+        },
+        "dependencies": "Divisor formula (c3).",
+        "domains": "$n\\in\\mathbb N$; values in $\\mathbb Q$.",
+        "evidence": {
+          "audit_sha256": "da39256f48743083ac78458d841fc5f3d076e0ce83d824c42926ca84eb73227a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "caf9bc9ede5d22c54befa9cbcc62e45b729f8e1d39a3ec7c103d90313c81e361"
+        },
+        "nonvacuity": "Each range is nonempty, e.g. $n=4$ for all five.",
+        "preparer": "site-publication-a8e1900490803ce998e049195b628c66eefcd69a",
+        "reviewer": "site-review-UKQ-86ZgWOOTkWRXGZatdq-vhbJ8dRI-V6SRyR1qSJo",
+        "source_sha256": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc",
+        "target_digest": "d44d0e74b08610f02204896cc0d85b1eb551de99bbb5476268818bf8bdffd2d4"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "a8e1900490803ce998e049195b628c66eefcd69a",
         "sha256": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d44d0e74b08610f02204896cc0d85b1eb551de99bbb5476268818bf8bdffd2d4"
     }
   }

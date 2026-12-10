@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "With $T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}$ in $\\mathbb Q((x))$: $T(n,0)=-1$ ($n\\geq1$); $T(n,1)=1$ ($n\\geq1$); $T(n,2)=-(n-2)$ ($n\\geq2$); $T(n,3)=\\frac{n(n-3)}2+2$ ($n\\geq3$); $T(n,4)=-\\frac{(n-3)(n^2-3n+8)}6$ ($n\\geq4$).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Laurent monomial `x^k` with coefficient one in `ℚ((x))` (note.tex, eq. (series)). -/\nnoncomputable def a391810_x (k : ℤ) : LaurentSeries ℚ := HahnSeries.single k 1\n\n/-- The `j`th summand `x^j (1 - x^j)^(n+j)` of `S_n(x)`; integer powers are taken\nin the Laurent field `ℚ((x))` (note.tex, eq. (series)). -/\nnoncomputable def a391810_summand (n : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  a391810_x j * (1 - a391810_x j) ^ ((n : ℤ) + j)\n\n/-- `T(n,k) = [x^{-k}] S_n(x)`, the coefficientwise sum over all `j ∈ ℤ` of the\n`x^{-k}` coefficients of the summands (note.tex, eq. (series)). -/\nnoncomputable def a391810_T (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (a391810_summand n j).coeff (-(k : ℤ))\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → a391810_T n 0 = -1) ∧\n  (∀ n : ℕ, 1 ≤ n → a391810_T n 1 = 1) ∧\n  (∀ n : ℕ, 2 ≤ n → a391810_T n 2 = -((n : ℚ) - 2)) ∧\n  (∀ n : ℕ, 3 ≤ n → a391810_T n 3 = (n : ℚ) * ((n : ℚ) - 3) / 2 + 2) ∧\n  (∀ n : ℕ, 4 ≤ n →\n    a391810_T n 4 = -(((n : ℚ) - 3) * ((n : ℚ) ^ 2 - 3 * (n : ℚ) + 8)) / 6)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a8e1900490803ce998e049195b628c66eefcd69a",
+  "reading": {
+    "en": {
+      "contribution": "Each is obtained by specializing the divisor-sum formula to $k=0,\\dots,4$, where only the divisors $h$ of $k$ with $h\\le n$ occur, and simplifying the resulting binomial sums.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; stated as COMMENTS (C.1)–(C.5) in Hanna's OEIS entry A391810.",
+      "motivation": "These are the first five individual-term comments (C.1)–(C.5) of Hanna's entry A391810.",
+      "statement": "With $T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}$ in $\\mathbb Q((x))$: $T(n,0)=-1$ ($n\\geq1$); $T(n,1)=1$ ($n\\geq1$); $T(n,2)=-(n-2)$ ($n\\geq2$); $T(n,3)=\\frac{n(n-3)}2+2$ ($n\\geq3$); $T(n,4)=-\\frac{(n-3)(n^2-3n+8)}6$ ($n\\geq4$).",
+      "title": "Closed forms for columns $k=0,\\dots,4$"
+    },
+    "zh": {
+      "contribution": "将因子和公式特化到 $k=0,\\dots,4$,此时只出现满足 $h\\le n$ 的 $k$ 的因子 $h$,化简所得二项式和即可。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明;在 Hanna 的 OEIS 条目 A391810 中作为评注 (C.1)–(C.5) 给出。",
+      "motivation": "这是 Hanna 条目 A391810 中前五条单项评注 (C.1)–(C.5)。",
+      "statement": "设 $T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}$(在 $\\mathbb Q((x))$ 中):$T(n,0)=-1$($n\\geq1$);$T(n,1)=1$($n\\geq1$);$T(n,2)=-(n-2)$($n\\geq2$);$T(n,3)=\\frac{n(n-3)}2+2$($n\\geq3$);$T(n,4)=-\\frac{(n-3)(n^2-3n+8)}6$($n\\geq4$)。",
+      "title": "第 $k=0,\\dots,4$ 列的闭式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174730-1C11-Closed-forms-for-columns-k-0-dots-4",
+  "review_scope": {
+    "boundary_cases": "Lower endpoints of the ranges included.",
+    "correspondence": {
+      "conclusion": "$T(n,0)=-1$, $T(n,1)=1$, $T(n,2)=-(n-2)$, $T(n,3)=n(n-3)/2+2$, $T(n,4)=-(n-3)(n^2-3n+8)/6$.",
+      "correspondence": "The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "definitions": "$T(n,k)$ as in c1.",
+      "hypotheses": "$n\\ge1$, $n\\ge1$, $n\\ge2$, $n\\ge3$, $n\\ge4$ respectively.",
+      "reviewer": "site-review-UKQ-86ZgWOOTkWRXGZatdq-vhbJ8dRI-V6SRyR1qSJo",
+      "scope": "Original curated target direct-3fac0a4717e91cbe079ef560 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "With $T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}$ in $\\mathbb Q((x))$: $T(n,0)=-1$ ($n\\geq1$); $T(n,1)=1$ ($n\\geq1$); $T(n,2)=-(n-2)$ ($n\\geq2$); $T(n,3)=\\frac{n(n-3)}2+2$ ($n\\geq3$); $T(n,4)=-\\frac{(n-3)(n^2-3n+8)}6$ ($n\\geq4$)."
+    },
+    "dependencies": "Divisor formula (c3).",
+    "domains": "$n\\in\\mathbb N$; values in $\\mathbb Q$.",
+    "nonvacuity": "Each range is nonempty, e.g. $n=4$ for all five.",
+    "preparer": "site-publication-a8e1900490803ce998e049195b628c66eefcd69a",
+    "reviewer": "site-review-UKQ-86ZgWOOTkWRXGZatdq-vhbJ8dRI-V6SRyR1qSJo",
+    "source_sha256": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc",
+    "target_digest": "d44d0e74b08610f02204896cc0d85b1eb551de99bbb5476268818bf8bdffd2d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 8289..8553 sha256 026756ca14d0e131e55048bceb5a4e66a2bdc2e16b9cbba7f1a95ada9ce0d71f",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23885968\", \"current_version\": 4, \"doi\": \"10.5281/zenodo.23885969\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 62921, \"sha256\": \"13c6d95622b8342b1e2e9746c205c0474ee36017695bb33402b481f0c8362726\", \"url\": \"/api/v1/collected-papers/oeis-a391810-alternating-jacobsthal/files/source?version=4\"}, \"work\": \"oeis-a391810-alternating-jacobsthal\"}",
+    "revision": "a8e1900490803ce998e049195b628c66eefcd69a",
+    "sha256": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc"
+  },
+  "source_digest": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc",
+  "sources": {
+    "README.md": {
+      "sha256": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Laurent monomial `x^k` with coefficient one in `ℚ((x))` (note.tex, eq. (series)). -/\nnoncomputable def a391810_x (k : ℤ) : LaurentSeries ℚ := HahnSeries.single k 1\n\n/-- The `j`th summand `x^j (1 - x^j)^(n+j)` of `S_n(x)`; integer powers are taken\nin the Laurent field `ℚ((x))` (note.tex, eq. (series)). -/\nnoncomputable def a391810_summand (n : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  a391810_x j * (1 - a391810_x j) ^ ((n : ℤ) + j)\n\n/-- `T(n,k) = [x^{-k}] S_n(x)`, the coefficientwise sum over all `j ∈ ℤ` of the\n`x^{-k}` coefficients of the summands (note.tex, eq. (series)). -/\nnoncomputable def a391810_T (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (a391810_summand n j).coeff (-(k : ℤ))\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → a391810_T n 0 = -1) ∧\n  (∀ n : ℕ, 1 ≤ n → a391810_T n 1 = 1) ∧\n  (∀ n : ℕ, 2 ≤ n → a391810_T n 2 = -((n : ℚ) - 2)) ∧\n  (∀ n : ℕ, 3 ≤ n → a391810_T n 3 = (n : ℚ) * ((n : ℚ) - 3) / 2 + 2) ∧\n  (∀ n : ℕ, 4 ≤ n →\n    a391810_T n 4 = -(((n : ℚ) - 3) * ((n : ℚ) ^ 2 - 3 * (n : ℚ) + 8)) / 6)\n",
+    "state": "preparing",
+    "target_digest": "d44d0e74b08610f02204896cc0d85b1eb551de99bbb5476268818bf8bdffd2d4"
+  },
+  "target_id": "proposition"
+}

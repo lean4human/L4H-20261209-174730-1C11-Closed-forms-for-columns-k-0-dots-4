@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lower endpoints of the ranges included.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "clause": "curated-target",
+      "conclusion": "$T(n,0)=-1$, $T(n,1)=1$, $T(n,2)=-(n-2)$, $T(n,3)=n(n-3)/2+2$, $T(n,4)=-(n-3)(n^2-3n+8)/6$.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "definitions": "$T(n,k)$ as in c1.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "dependencies": "Divisor formula (c3).\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "hypotheses": "$n\\ge1$, $n\\ge1$, $n\\ge2$, $n\\ge3$, $n\\ge4$ respectively.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "nonvacuity": "Each range is nonempty, e.g. $n=4$ for all five.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "quantifiers": "Five separate universal statements over $n$ in their ranges.\n\nRetained upstream correspondence argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+      "scope_and_credit": "Original curated target direct-3fac0a4717e91cbe079ef560 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. Proved by Haobo Ma and Wenlin Zhang; stated as COMMENTS (C.1)–(C.5) in Hanna's OEIS entry A391810.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caf9bc9ede5d22c54befa9cbcc62e45b729f8e1d39a3ec7c103d90313c81e361",
+  "repository": "lean4human/L4H-20261209-174730-1C11-Closed-forms-for-columns-k-0-dots-4",
+  "reviewer_operation": "site-review-UKQ-86ZgWOOTkWRXGZatdq-vhbJ8dRI-V6SRyR1qSJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog b27a467b8136514b2a3e9c7fb8d17866242ff398 prepared-batch/oeis-a391810-alternating-jacobsthal.json, original source c5962d414d5d6b9edd7fa895a7911f9b5e919041 at quote_1: bytes 8289..8553 sha256 026756ca14d0e131e55048bceb5a4e66a2bdc2e16b9cbba7f1a95ada9ce0d71f, Target d44d0e74b08610f02204896cc0d85b1eb551de99bbb5476268818bf8bdffd2d4. Upstream audit b8e40ec24ef443316825ad58c19328cad8aa37aed44a3da17bcc2d297248af14. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: The five conjuncts have the source ranges n≥1, n≥1, n≥2, n≥3, n≥4. They are computed in ℚ with n cast, so there is no truncated subtraction or division. `-(((n:ℚ)-3)*((n:ℚ)^2-3n+8))/6` equals -(n-3)(n^2-3n+8)/6, and `n*(n-3)/2+2` is the source's T(n,3) formula. As a cross-check, the divisor formula gives C(n-1,2)+1 = n(n-3)/2+2.",
+  "source_digest": "8c19db2421240a4f9d47d58c6f23d58ccc65b063b30225740fc48c17640b15bc",
+  "target_id": "proposition"
+}
